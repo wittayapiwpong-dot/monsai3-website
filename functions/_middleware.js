@@ -7,7 +7,10 @@ export async function onRequest(context) {
   if (!isPreview && (host === "monsai3.pages.dev" || host === "www." + MAIN)) {
     url.hostname = MAIN;
     url.protocol = "https:";
-    return Response.redirect(url.toString(), 301);
+    return new Response(null, {
+      status: 301,
+      headers: { "Location": url.toString(), "Cache-Control": "public, max-age=86400" },
+    });
   }
   return context.next();
 }
